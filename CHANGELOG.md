@@ -8,6 +8,8 @@ and the catalog adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-07
+
 ### Added
 
 - `boltz`: run sizing guidance for de novo design — 20k / 50k / 100k tiers with
