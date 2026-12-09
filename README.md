@@ -49,7 +49,7 @@ These skills run against two compute providers. Set the key for whichever skills
 
 | Provider | API key | Used by | Get a key |
 |---|---|---|---|
-| Fastfold Cloud (Jobs & Workflows API) | `FASTFOLD_API_KEY` | `fold`, `protein_design_boltzgen`, `md_openmm_calvados`, `md_openmmdl`, `slack_report` | [cloud.fastfold.ai/api-keys](https://cloud.fastfold.ai/api-keys) |
+| Fastfold Cloud (Jobs & Workflows API) | `FASTFOLD_API_KEY` | `fold`, `protein_design_boltzgen`, `md_openmm_calvados`, `md_openmmdl`, `bioemu2`, `admet`, `codonfm`, `cellgemma`, `slack_report` | [cloud.fastfold.ai/api-keys](https://cloud.fastfold.ai/api-keys) |
 | Boltz API | `BOLTZ_API_KEY` | `boltz` | [Boltz Console](https://api.boltz.bio/console), or enable the [Fastfold Boltz provider](https://cloud.fastfold.ai/integrations/providers?provider=boltz) |
 
 ## Available Skills
@@ -63,6 +63,10 @@ Skills in this repo live in the **`skills/`** folder.
 | `protein_design_boltzgen` | BoltzGen protein design workflow orchestration |
 | `md_openmm_calvados` | CALVADOS + OpenMM molecular dynamics workflows |
 | `md_openmmdl` | OpenMMDL protein-ligand molecular dynamics workflows |
+| `bioemu2` | BioEmu2 equilibrium ensembles: how flexible a protein is, with RMSD, Rg and RMSF |
+| `admet` | ADMET-AI: 41 TDC ADMET endpoints for one molecule or a series |
+| `codonfm` | CodonFM-5B codon variants, codon scan for optimization, and encoding likelihood |
+| `cellgemma` | CellGemma gene-expression response to a drug, CRISPR knockdown, or cytokine |
 | `slack_report` | Post markdown reports to Slack and save library copies |
 | `diagrams_mermaid` | Generate Mermaid diagrams for complex workflows and pipeline explanations |
 
@@ -112,7 +116,7 @@ If missing, configure provider access at [Fastfold Boltz Provider](https://cloud
 
 ### fold
 
-Submits and manages FastFold protein folding jobs via the Jobs API. Covers authentication, creating jobs, polling for completion, and fetching CIF/PDB URLs, metrics, and 3D viewer links.
+Submits and manages FastFold protein folding jobs via the Jobs API across Boltz-2, OpenFold 3, Chai-1, IntelliFold, Mol-1, SimpleFold 2, ESMFold2, Nesso-1, AlphaFold2 and SimpleFold. Covers authentication, creating jobs, polling for completion, and fetching CIF/PDB URLs, metrics, and 3D viewer links.
 
 **Use when:**
 - Folding a protein sequence with FastFold (API or scripts)
@@ -164,6 +168,53 @@ OpenMMDL protein-ligand workflow automation via the Workflows API (`openmmdl_v1`
 - Preparing/executing draft OpenMMDL scripts
 - Fetching analysis artifacts and trajectory frames
 
+### bioemu2
+
+BioEmu2 equilibrium ensemble sampling via the Workflows API (`bioemu2_v1`).
+
+**Use when:**
+- Asking how flexible a protein is, or which part of it moves
+- Wanting several conformations or an ensemble instead of one structure
+- Reading RMSD spread, radius of gyration or per-residue RMSF without running a simulation
+
+**Scripts:** `run_bioemu2.py` (PDB entry or your own sequences with CCD/SMILES ligands),
+`wait_for_workflow.py`, `fetch_results.py` (metrics tables, structure and trajectory downloads)
+
+Samples are independent draws, not a trajectory: there is no time axis and no rate to read off them.
+
+### admet
+
+ADMET-AI property prediction via the Workflows API (`admet_v1`).
+
+**Use when:**
+- Asking whether a molecule is orally available, brain-penetrant, soluble or toxic
+- Wanting drug-likeness, Lipinski, logP, clearance, half-life, hERG or CYP numbers
+- Comparing several compounds by ADMET profile in one run
+
+**Scripts:** `run_admet.py` (one or many SMILES, or a file), `wait_for_workflow.py`,
+`fetch_results.py` (property table, percentile versus approved drugs, CSV)
+
+### codonfm
+
+CodonFM-5B codon language model via the Workflows API (`codonfm_v1`).
+
+**Use when:**
+- Scoring a codon change, synonymous or amino-acid-changing
+- Codon-optimizing a gene: scan every position for a synonymous codon the model prefers
+- Ranking several encodings of the same protein, or exporting codon embeddings
+
+**Scripts:** `run_codonfm.py` (variants, scan, compare, embeddings), `wait_for_workflow.py`,
+`fetch_results.py` (variant scores, strongest synonymous swaps, sequence ranking)
+
+### cellgemma
+
+CellGemma perturbation predictions via the Workflows API (`cellgemma_v1`).
+
+**Use when:**
+- Asking what a drug, CRISPR knockdown, or cytokine does to a cell's gene expression
+- Listing the genes predicted to go up or down, with expression values
+- Downloading the full predicted expression profile as CSV
+
 ### slack_report
 
 Share markdown reports to Slack and save a copy to Fastfold library.
@@ -204,7 +255,7 @@ Generate Mermaid diagrams on demand and proactively for multi-step workflows.
 
 Skills read keys from a **`.env`** file in the project (current directory or any parent), so you don't need to export them in the shell. Set only the key(s) for the providers you use (see [Compute providers & API keys](#compute-providers--api-keys)).
 
-**Fastfold Cloud, `FASTFOLD_API_KEY`** (skills: `fold`, `protein_design_boltzgen`, `md_openmm_calvados`, `md_openmmdl`, `slack_report`)
+**Fastfold Cloud, `FASTFOLD_API_KEY`** (skills: `fold`, `protein_design_boltzgen`, `md_openmm_calvados`, `md_openmmdl`, `bioemu2`, `admet`, `codonfm`, `cellgemma`, `slack_report`)
 
 1. **Copy the template:** `cp skills/fold/references/.env.example .env`
 2. **Add your key:** `FASTFOLD_API_KEY=sk-your-actual-key-here`

@@ -980,9 +980,15 @@ components:
         - openfold3
         - chai1
         - intellifold
+        - mol1
         - nesso
         - esmfold2-fast-2026-05
         - esmfold2-2026-05
+        - simplefold2_155m
+        - simplefold2_410m
+        - simplefold2_850m
+        - simplefold2_3b
+        - simplefold2_3b_pdbonly
         - simplefold_100M
         - simplefold_360M
         - simplefold_700M
@@ -1002,12 +1008,20 @@ components:
           use `numDiffnSamples`, `numTrunkSamples`, `numTrunkRecycles`, `numDiffnTimesteps`
         - `intellifold`: IntelliFold for biomolecular complexes (Boltz-compatible YAML input); optional
           `recyclingSteps`, `samplingSteps`, `diffusionSample` map to IntelliFold runtime flags
+        - `mol1`: Mol-1 (Molence Bio) for complexes of protein, DNA, RNA, ligands (CCD or SMILES) and
+          ions (send an ion as a `ligandSequence` with `is_ccd: true`, e.g. `MG`). Supports residue
+          `modifications`. Use `diffusionSample` (samples per seed, default 5), `numModelSeeds` and `seed`.
+          Runs without an MSA or templates. Pocket, contact and bond `constraints` are not applied.
+          `metrics_json_url` holds `pae`, `plddt` and a `samples` list (each with `cif` and `metrics` file names).
         - `nesso`: Nesso-1 (Recursion) **affinity-only** (no CIF/PDB structure); require protein +
           ligand with `property_type: affinity`; optional `recyclingSteps`. For structure + affinity,
           use another modelName with `constraints.webhooks.nesso`.
         - `esmfold2-fast-2026-05` / `esmfold2-2026-05`: ESMFold2 (Biohub) all-atom complexes;
           optional `recyclingSteps` (loops), `samplingSteps`, `diffusionSample`
-        - `simplefold_*`: SimpleFold models of varying sizes (100M to 3B parameters)
+        - `simplefold2_*`: SimpleFold 2 (Apple) all-atom folding from a single sequence, with no MSA
+          search. Sizes `155m`, `410m`, `850m`, `3b`, and `3b_pdbonly` (PDB-only weights). Takes a
+          protein with optional ligands; writes pLDDT and a PAE matrix. Omit the Boltz-only params.
+        - `simplefold_*`: SimpleFold v1 models of varying sizes (100M to 3B parameters)
       example: "monomer"
 
     ConstraintsInput:

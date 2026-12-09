@@ -8,6 +8,8 @@ Read this when constructing a Jobs API body. Field-name traps stay in `SKILL.md`
 - OpenFold 3 protein–ligand and modifications
 - Boltz-2 pocket constraint
 - AlphaFold2 monomer / multimer
+- Mol-1 protein / DNA / RNA / ligand / ion
+- SimpleFold 2 protein with a ligand
 - ESMFold (`esm1b`) vs ESMFold2 (Biohub)
 - Native Nesso-1 (affinity only)
 - Structure parent + Nesso webhook (`on_start`)
@@ -229,6 +231,42 @@ Legacy Meta ESMFold (ESM-1b embeddings). Whenever the user says **"ESM-1b"** spe
   "params": {
     "modelName": "esm1b"
   }
+}
+```
+
+### Mol-1 — protein, DNA, RNA, ligand and ion
+
+Ions go in as CCD ligands (`MG`). Each entity is one chain; repeat an entity to get two copies.
+
+```json
+{
+  "name": "Mol-1 complex",
+  "sequences": [
+    { "proteinChain": { "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG",
+        "modifications": [{ "res_idx": 65, "ccd": "SEP" }] } },
+    { "dnaSequence": { "sequence": "GCGATCGC" } },
+    { "dnaSequence": { "sequence": "GCGATCGC" } },
+    { "rnaSequence": { "sequence": "ACACGGCGA" } },
+    { "ligandSequence": { "sequence": "ATP", "is_ccd": true } },
+    { "ligandSequence": { "sequence": "CC(=O)Oc1ccccc1C(=O)O" } },
+    { "ligandSequence": { "sequence": "MG", "is_ccd": true } }
+  ],
+  "params": { "modelName": "mol1", "diffusionSample": 5, "numModelSeeds": 1 }
+}
+```
+
+### SimpleFold 2 — protein with a ligand
+
+No MSA is searched, so the job starts folding straight away.
+
+```json
+{
+  "name": "SimpleFold 2 with ligand",
+  "sequences": [
+    { "proteinChain": { "sequence": "PQITLWQRPLVTIKIGGQLKEALLDTGADDTVLEEMSLPGRWKPKMIGGIGGFIKVRQYDQILIEICGHKAIGTVLVGPTPVNIIGRNLLTQIGCTLNF" } },
+    { "ligandSequence": { "sequence": "CC(C)(C)NC(=O)C1CC2CCCCC2CN1CC(O)C(Cc1ccccc1)NC(=O)C(CC(N)=O)NC(=O)c1ccc2ccccc2n1" } }
+  ],
+  "params": { "modelName": "simplefold2_155m" }
 }
 ```
 

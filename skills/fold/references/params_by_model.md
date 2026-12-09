@@ -76,6 +76,52 @@ Optional fields — omit to use defaults. **Affinity-related** keys apply only w
 }
 ```
 
+### Mol-1 (`mol1`)
+
+- Supports **protein / DNA / RNA / ligand (CCD or SMILES) / ion** complexes. Send an ion as a
+  `ligandSequence` with `"is_ccd": true` (for example `MG`, `ZN`, `NA`).
+- **`diffusionSample`** — samples per seed (1–5, default 5).
+- **`numModelSeeds`** — number of seeds (1–5, default 1); extra seeds are `seed + 1`, `seed + 2`, ….
+- **`seed`** — optional; a random one is used when omitted.
+- Residue **`modifications`** (`res_idx`, `ccd`) are applied on protein, DNA and RNA chains.
+- **Not applied:** `constraints.pocket` / `contact` / `bond`. Do not promise the user a constrained run.
+- Runs **without an MSA or templates**. Expect lower confidence than an MSA-based model on large
+  single proteins; say so if the user is comparing scores.
+- Omit **`relaxPrediction`** and the Boltz-only params.
+- **Every sample is kept.** The job's `cif_url` is the top-ranked one. `metrics_json_url` holds the
+  PAE matrix (`pae`), per-token pLDDT (`plddt`) and a `samples` list; each entry has
+  `ranking_score`, `plddt`, `ptm`, `iptm`, `seed`, and the file names `cif` and `metrics`, which
+  sit in the same folder as `cif_url` (replace the last path segment).
+
+```json
+{
+  "params": {
+    "modelName": "mol1",
+    "diffusionSample": 5,
+    "numModelSeeds": 1
+  }
+}
+```
+
+### SimpleFold 2 (`simplefold2_155m` … `simplefold2_3b_pdbonly`)
+
+- Apple's all-atom folding model. Takes a **protein chain with optional ligands** (SMILES or CCD).
+- Runs **from the single sequence**, with no MSA search, so a job starts folding immediately.
+- Sizes: `simplefold2_155m`, `simplefold2_410m`, `simplefold2_850m`, `simplefold2_3b`, and
+  `simplefold2_3b_pdbonly` (PDB-only weights). Larger is slower and usually more accurate.
+- Writes per-residue **pLDDT** on the structure and a **PAE** matrix in `metrics_json_url`. With a
+  ligand the PAE covers ligand tokens too, so it is larger than the residue count.
+- Chains onward like any structure model: Evolla chat, OpenMM and webhooks all work from the run.
+- Omit **`relaxPrediction`** and the Boltz-only params.
+
+```json
+{
+  "params": {
+    "modelName": "simplefold2_155m"
+  }
+}
+```
+
 ### ESMFold2 (`esmfold2-fast-2026-05` / `esmfold2-2026-05`)
 
 - **`recyclingSteps`** — Biohub “loops” (default 10, typical max 20).

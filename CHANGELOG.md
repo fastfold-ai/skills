@@ -8,6 +8,33 @@ and the catalog adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-08
+
+### Added
+
+- `bioemu2`: new skill for BioEmu2 equilibrium ensembles (`bioemu2_v1`) — sample from a
+  PDB entry or your own sequences with CCD, SMILES or InChI ligands, then read RMSD and
+  Rg spread, per-residue RMSF, physicality checks, and download the topology, the
+  trajectory (XTC and DCD) and the analysis plots. Says plainly that samples are
+  independent draws, so no rate, timescale or free-energy landscape is read off them.
+- `admet`: new skill for ADMET-AI (`admet_v1`) — score one molecule or a whole series on
+  41 TDC endpoints from SMILES, pick out single properties, and read the percentile
+  against approved drugs. Explains which endpoints are probabilities and which are values.
+- `codonfm`: new skill for CodonFM-5B (`codonfm_v1`) — score any number of codon variants
+  (synonymous or not), scan every position for a synonymous codon the model prefers,
+  rank several encodings of the same protein by mean log-likelihood, and export codon
+  embeddings. Covers the sign of the score and the 0-based codon positions.
+- `cellgemma`: new skill for CellGemma perturbation predictions (`cellgemma_v1`) —
+  submit a small-molecule, CRISPR, cytokine or clinical run against a bundled control
+  cell or your own, wait for it, list the largest predicted expression changes, and
+  download `predicted_expression.csv`.
+- `fold`: SimpleFold 2 (`simplefold2_155m` … `simplefold2_3b_pdbonly`) — model catalog
+  row, params, a protein-with-ligand payload example, and the note that it folds from a
+  single sequence with no MSA search.
+- `fold`: Mol-1 (`mol1`) — model catalog row, params (`diffusionSample`, `numModelSeeds`,
+  `seed`), a protein / DNA / RNA / ligand / ion payload example, and how to read the
+  per-sample `samples` list in the metrics JSON.
+
 ## [1.2.0] - 2026-12-07
 
 ### Added

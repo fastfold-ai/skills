@@ -1,6 +1,6 @@
 ---
 name: fold
-description: Submits and manages FastFold protein folding jobs via the Jobs API (Boltz-2, OpenFold 3, Chai-1, IntelliFold, ESMFold2, Nesso-1, AlphaFold2, SimpleFold). Covers authentication, job payloads, modifications, constraints, webhooks (Evolla, OpenMM, Nesso affinity on_start), polling, and CIF/PDB URLs. Use when folding with FastFold, ESMFold2, Nesso affinity, OpenFold 3/Chai-1/IntelliFold complexes, ligands/affinity, or scripting create → wait → results.
+description: Submits and manages FastFold protein folding jobs via the Jobs API (Boltz-2, OpenFold 3, Chai-1, IntelliFold, Mol-1, ESMFold2, Nesso-1, AlphaFold2, SimpleFold). Covers authentication, job payloads, modifications, constraints, webhooks (Evolla, OpenMM, Nesso affinity on_start), polling, and CIF/PDB URLs. Use when folding with FastFold, ESMFold2, Nesso affinity, OpenFold 3/Chai-1/IntelliFold complexes, ligands/affinity, or scripting create → wait → results.
 ---
 
 # Fold
@@ -20,13 +20,15 @@ This skill guides correct use of the [FastFold Jobs API](https://docs.fastfold.a
 | OpenFold 3 | `openfold3` | Yes | No | Use `diffusionSample`, `numModelSeeds` |
 | Chai-1 | `chai1` | Yes | No | `numDiffnSamples` / trunk params |
 | IntelliFold | `intellifold` | Yes | No | Boltz-like recycling/sampling params |
+| Mol-1 | `mol1` | Yes | No | Protein, DNA, RNA, ligand, ion; `diffusionSample` (default 5), `numModelSeeds`; every sample is kept |
 | ESMFold2 fast | `esmfold2-fast-2026-05` | Yes | No | Biohub; not `esm1b` |
 | ESMFold2 full | `esmfold2-2026-05` | Yes | No | Biohub full weight set |
 | Nesso-1 | `nesso` | **No** | **Yes only** | Affinity metrics; no viewer/CIF |
 | ESMFold / ESM-1b | `esm1b` | Yes | No | Legacy; only when user says ESM-1b |
 | AlphaFold2 monomer | `monomer` | Yes | No | Single chain |
 | AlphaFold2 multimer | `multimer` | Yes | No | Multiple protein chains |
-| SimpleFold | `simplefold_100M` … `simplefold_3B` | Yes | No | Size in the model string |
+| SimpleFold 2 | `simplefold2_155m` … `simplefold2_3b` | Yes | No | Protein + ligand, single sequence (no MSA); size in the model string |
+| SimpleFold (v1) | `simplefold_100M` … `simplefold_3B` | Yes | No | Size in the model string |
 
 **Structure + Nesso affinity:** use a structure model as parent + `constraints.webhooks.nesso` (`event: "on_start"`). Native `nesso` alone never returns structure.
 
