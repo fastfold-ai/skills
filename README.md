@@ -264,7 +264,7 @@ Generate Mermaid diagrams on demand and proactively for multi-step workflows.
 
 ## Setting your API keys
 
-The quickest way for Fastfold Cloud is to sign in once: `fastfold-cli login` (from `pip install fastfold-ai`), or `curl -fsSL https://fastfold.ai/connect.py | python3 - login`. The key is saved to `~/.fastfold/credentials.json` and the skills find it there.
+The quickest way for Fastfold Cloud is to sign in once: `pip install "fastfold-ai>=0.3"`, then `fastfold-cli login`. The key is saved to `~/.fastfold/credentials.json` and the skills find it there.
 
 Skills also read keys from a **`.env`** file in the project (current directory or any parent), so you don't need to export them in the shell. `FASTFOLD_API_KEY` in the environment or in `.env` takes priority over the saved login. Set only the key(s) for the providers you use (see [Compute providers & API keys](#compute-providers--api-keys)).
 
