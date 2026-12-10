@@ -8,6 +8,15 @@ and the catalog adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-09
+
+### Changed
+
+- Share, dashboard, viewer, and API-key links now use `https://fastfold.ai`. Older
+  `cloud.fastfold.ai` links still open through the permanent redirect.
+- `admet` and `bioemu2` send `User-Agent: fastfold-skills/<skill>`, so those runs
+  are named in usage instead of showing up as an unknown client.
+
 ## [1.3.0] - 2026-12-08
 
 ### Added
