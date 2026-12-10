@@ -8,6 +8,12 @@ and the catalog adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-10
+
+### Changed
+
+- The README points setup at `fastfold-cli login` instead of a script piped into Python.
+
 ## [1.4.0] - 2026-12-10
 
 ### Added
