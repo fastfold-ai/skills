@@ -5,7 +5,8 @@ Order:
 1. FASTFOLD_API_KEY already in the environment
 2. .env in cwd / parents (and SANDWALK_SESSION_WORKSPACE when set)
 3. $SANDWALK_CONFIG_DIR/config.json → api.fastfold_cloud_key (when set)
-4. Legacy home-config fallbacks (non-Sandwalk agents only)
+4. ~/.fastfold/credentials.json, written by `fastfold-cli login` and get-started.md
+5. Legacy home-config fallbacks (non-Sandwalk agents only)
 """
 
 import json
@@ -44,6 +45,19 @@ def _api_key_from_config(config_path: Path) -> str | None:
         return None
 
 
+def _api_key_from_credentials() -> str | None:
+    """The key saved by `fastfold-cli login` (https://fastfold.ai/get-started.md)."""
+    override = str(os.environ.get("FASTFOLD_CREDENTIALS_FILE") or "").strip()
+    path = Path(override).expanduser() if override else Path.home() / ".fastfold" / "credentials.json"
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(raw, dict):
+        return None
+    return str(raw.get("api_key") or "").strip() or None
+
+
 def _config_candidates() -> list[Path]:
     """Prefer env-pointed config dir; fall back to common install locations."""
     out: list[Path] = []
@@ -67,7 +81,7 @@ def _config_candidates() -> list[Path]:
 
 def resolve_fastfold_api_key() -> str | None:
     """
-    Resolve FASTFOLD_API_KEY from environment / .env / host config.
+    Resolve FASTFOLD_API_KEY from environment / .env / host config / saved login.
 
     Agents should rely on FASTFOLD_API_KEY (and optional SANDWALK_* path envs).
     Home-directory config paths are implementation fallbacks only.
@@ -80,6 +94,19 @@ def resolve_fastfold_api_key() -> str | None:
     api_key = (os.environ.get("FASTFOLD_API_KEY") or "").strip()
     if api_key:
         return api_key
+
+    # Inside Sandwalk, the key it manages comes before one saved by a terminal login.
+    config_dir = str(os.environ.get("SANDWALK_CONFIG_DIR") or "").strip()
+    if config_dir:
+        cfg_key = _api_key_from_config(Path(config_dir).expanduser() / "config.json")
+        if cfg_key:
+            os.environ["FASTFOLD_API_KEY"] = cfg_key
+            return cfg_key
+
+    saved_key = _api_key_from_credentials()
+    if saved_key:
+        os.environ["FASTFOLD_API_KEY"] = saved_key
+        return saved_key
 
     for config_path in _config_candidates():
         cfg_key = _api_key_from_config(config_path)

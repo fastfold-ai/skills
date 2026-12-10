@@ -19,6 +19,18 @@ def _resolve_fastfold_api_key() -> str | None:
     if api_key:
         return api_key
 
+    # The key saved by `fastfold-cli login` (https://fastfold.ai/get-started.md).
+    override = str(os.environ.get("FASTFOLD_CREDENTIALS_FILE") or "").strip()
+    saved_path = Path(override).expanduser() if override else Path.home() / ".fastfold" / "credentials.json"
+    try:
+        saved = json.loads(saved_path.read_text(encoding="utf-8"))
+        saved_key = str(saved.get("api_key") or "").strip() if isinstance(saved, dict) else ""
+    except Exception:
+        saved_key = ""
+    if saved_key:
+        os.environ["FASTFOLD_API_KEY"] = saved_key
+        return saved_key
+
     for config_path in (
         Path.home() / ".sandwalk" / "config.json",
         Path.home() / ".fastfold-cli" / "config.json",

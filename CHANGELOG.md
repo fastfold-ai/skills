@@ -8,6 +8,17 @@ and the catalog adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-10
+
+### Added
+
+- Skills use the key saved by `fastfold-cli login`, in `~/.fastfold/credentials.json`.
+  An agent can now set everything up from one prompt: "Set up Fastfold for me. Fetch
+  https://fastfold.ai/get-started.md and follow it." `FASTFOLD_API_KEY`, a project
+  `.env` and the key Sandwalk manages still come first, in that order.
+- README: the one-prompt setup, and the Fastfold MCP server at `https://mcp.fastfold.ai`
+  as another way to run the same models.
+
 ## [1.3.1] - 2026-12-09
 
 ### Changed

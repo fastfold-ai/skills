@@ -8,6 +8,17 @@ Open skills where computational scientists and AI agents work together, with wel
 
 Built on the open [Agent Skills](https://www.skills.sh/) ecosystem from Vercel, so they work in any compatible agent: Claude Code, Cursor, Codex, GitHub Copilot, Gemini, sandwalk, and [many more](https://www.skills.sh/).
 
+## Set up with one prompt
+
+Paste this into Claude Code, Cursor, Codex or another agent:
+
+```
+Set up Fastfold for me. Fetch https://fastfold.ai/get-started.md and follow it.
+```
+
+The agent connects your Fastfold account (you approve once in the browser), installs these
+skills, and adds the Fastfold MCP server (`https://mcp.fastfold.ai`). No API key to copy.
+
 ## Install
 
 Install all skills with the open [Skills CLI](https://www.skills.sh/) (Node/`npx`), which works across every supported agent:
@@ -253,7 +264,9 @@ Generate Mermaid diagrams on demand and proactively for multi-step workflows.
 
 ## Setting your API keys
 
-Skills read keys from a **`.env`** file in the project (current directory or any parent), so you don't need to export them in the shell. Set only the key(s) for the providers you use (see [Compute providers & API keys](#compute-providers--api-keys)).
+The quickest way for Fastfold Cloud is to sign in once: `fastfold-cli login` (from `pip install fastfold-ai`), or `curl -fsSL https://fastfold.ai/connect.py | python3 - login`. The key is saved to `~/.fastfold/credentials.json` and the skills find it there.
+
+Skills also read keys from a **`.env`** file in the project (current directory or any parent), so you don't need to export them in the shell. `FASTFOLD_API_KEY` in the environment or in `.env` takes priority over the saved login. Set only the key(s) for the providers you use (see [Compute providers & API keys](#compute-providers--api-keys)).
 
 **Fastfold Cloud, `FASTFOLD_API_KEY`** (skills: `fold`, `protein_design_boltzgen`, `md_openmm_calvados`, `md_openmmdl`, `bioemu2`, `admet`, `codonfm`, `cellgemma`, `slack_report`)
 
