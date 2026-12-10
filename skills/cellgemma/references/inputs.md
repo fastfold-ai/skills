@@ -127,4 +127,4 @@ baseline, so they can disagree with the sign of `change`.
 - Logs: `GET /v1/workflows/logs/{workflow_id}`
 - Replay: `POST /v1/workflows/{workflow_id}/rerun`
 - Share: `PATCH /v1/workflows/{workflow_id}/public` with `{"isPublic": true}`
-- Dashboard: `https://cloud.fastfold.ai/cellgemma/results/{workflow_id}`
+- Dashboard: `https://fastfold.ai/cellgemma/results/{workflow_id}`

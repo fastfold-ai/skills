@@ -15,7 +15,7 @@ from security_utils import validate_artifact_url, validate_results_payload
 
 WORKFLOW_NAME = "cellgemma_v1"
 TERMINAL_WORKFLOW_STATES = {"COMPLETED", "FAILED", "STOPPED"}
-RESULTS_URL_TEMPLATE = "https://cloud.fastfold.ai/cellgemma/results/{workflow_id}"
+RESULTS_URL_TEMPLATE = "https://fastfold.ai/cellgemma/results/{workflow_id}"
 
 MISSING_KEY_MESSAGE = (
     "Error: FASTFOLD_API_KEY is not configured. "
@@ -33,7 +33,11 @@ def http_json(
     timeout: float = 120.0,
 ) -> dict:
     """Call the FastFold API and return the JSON object. Exits non-zero on any failure."""
-    headers: dict[str, str] = {"Accept": "application/json", "X-API-Key": api_key}
+    headers: dict[str, str] = {
+        "Accept": "application/json",
+        "X-API-Key": api_key,
+        "User-Agent": f"fastfold-skills/{WORKFLOW_NAME}",
+    }
     data: bytes | None = None
     if body is not None:
         headers["Content-Type"] = "application/json"

@@ -1721,7 +1721,7 @@ def cmd_composer_link(args: argparse.Namespace) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="BoltzGen workflow API helper")
     parser.add_argument("--base-url", default="https://api.fastfold.ai", help="API base URL.")
-    parser.add_argument("--ui-base-url", default="https://cloud.fastfold.ai", help="UI base URL for composer/structure links.")
+    parser.add_argument("--ui-base-url", default="https://fastfold.ai", help="UI base URL for composer/structure links.")
     parser.add_argument("--api-key", default=None, help="FastFold API key (otherwise FASTFOLD_API_KEY).")
     parser.add_argument(
         "--state-file",

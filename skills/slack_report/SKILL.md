@@ -42,16 +42,16 @@ Integrations (or `.env` / export).
    - `python3 scripts/send_agent_cli_report.py --markdown-file <path>`
    - Do not replace this with ad-hoc Python `requests` code.
 3. If response has `ok: false` and `needs_slack_setup: true`, tell user:
-   - Configure Slack at [https://cloud.fastfold.ai/integrations/slack](https://cloud.fastfold.ai/integrations/slack)
+   - Configure Slack at [https://fastfold.ai/integrations/slack](https://fastfold.ai/integrations/slack)
    - Set a channel for `agent_cli_report`.
 4. If response includes `library_item_id`, include this open link in the reply:
-   - `https://cloud.fastfold.ai/code/<library_item_id>?from=library`
+   - `https://fastfold.ai/code/<library_item_id>?from=library`
 
 ## Friendly Failure Message
 
 If Slack is not configured, return a user-friendly instruction and include:
 
-- [https://cloud.fastfold.ai/integrations/slack](https://cloud.fastfold.ai/integrations/slack)
+- [https://fastfold.ai/integrations/slack](https://fastfold.ai/integrations/slack)
 
 ## Resources
 

@@ -33,7 +33,7 @@ Prefer `printenv FASTFOLD_API_KEY` or run the script.
 **Env vars:** `FASTFOLD_API_KEY`, `SANDWALK_SESSION_WORKSPACE`, `SANDWALK_SKILLS_DIR`
 (when set).
 
-**Alternatives:** workspace `.env` (`references/.env.example`), shell export, create a key at https://cloud.fastfold.ai/api-keys.
+**Alternatives:** workspace `.env` (`references/.env.example`), shell export, create a key at https://fastfold.ai/api-keys.
 
 **If a script reports the key is missing:** point the user at Sandwalk Integrations (or `.env` / export), then retry. Do not hunt the filesystem for secrets.
 
@@ -78,7 +78,7 @@ install path. Do **not** hardcode `~/.sandwalk/...` or probe `uv tool dir`.
 - **Extract a trajectory frame as PDB:**
   `python scripts/extract_frame.py <workflow_id> --time-ns 5.0 [--selection "protein or resname LIG"] [--dt-in-ps 0] [--download ./frame.pdb] [--json]` — validates the requested time against `sim_length_ns` when available, calls the frame extraction endpoint, and prints the extracted PDB URL.
 - **Toggle public/private (share link):**
-  `python scripts/toggle_public.py <workflow_id> --public` (or `--private`) — when set public, prints the shareable URL `https://cloud.fastfold.ai/openmm/results/<workflow_id>?shared=true`.
+  `python scripts/toggle_public.py <workflow_id> --public` (or `--private`) — when set public, prints the shareable URL `https://fastfold.ai/openmm/results/<workflow_id>?shared=true`.
 
 Use `--force-field` to set `workflow_input.residue_profile`. `--profile` is still accepted as a backwards-compatible alias.
 In workflow payloads, `force_field_family` is the model family (typically `calvados`) and `residue_profile` is the specific force-field parameter set (for example `calvados3` or `c2rna`).
@@ -92,7 +92,7 @@ Do not replace this flow with ad-hoc Python `requests` code, curl chains, or pro
 - Do **not** reimplement the workflow with ad-hoc `requests` / `urllib` POSTs to `/v1/workflows`. Use the bundled scripts so preset, file refs, share URLs, polling, and result parsing all behave consistently.
 - Treat `python scripts/submit_from_yml_refs.py` as an advanced lane-2 tool. Use it only when the user explicitly asks for custom YML-reference uploads and file-binding control.
 - **Default to private** — do not pass `--public`. Only add `--public` (to `python scripts/submit_from_fold_job.py` / `python scripts/submit_manual_af_pae.py`) when the user **explicitly** asks for a public link, sharable link, or the workflow to be shared/made public. Correspondingly, only surface the `?shared=true` URL to the user when the workflow is actually public.
-- If a script fails because `FASTFOLD_API_KEY` is unset, point the user at Sandwalk Integrations (or `.env` / export; create a key at https://cloud.fastfold.ai/api-keys). Do not hunt for scripts or roll your own API client.
+- If a script fails because `FASTFOLD_API_KEY` is unset, point the user at Sandwalk Integrations (or `.env` / export; create a key at https://fastfold.ai/api-keys). Do not hunt for scripts or roll your own API client.
 - Do not generate temporary monitor scripts in `/tmp`; use `python scripts/wait_for_workflow.py`.
 - Use bounded waits (`--timeout` and `--metrics-timeout`), never open-ended loops.
 - Metrics and plot artifacts can appear slightly **after** first terminal status; `python scripts/wait_for_workflow.py` handles the extra settle window for you.
@@ -249,7 +249,7 @@ python scripts/fetch_results.py <new_workflow_id>
 ```
 
 The source workflow's stored input file refs are part of `input_payload.files`.
-Do not download those files from `cloud.fastfold.ai`, and do not upload new
+Do not download those files from `fastfold.ai`, and do not upload new
 copies unless the user explicitly asks to replace inputs.
 
 If fetching the reference workflow fails, tell the user they may not have access
@@ -334,13 +334,13 @@ For any additional artifact, use its filename as the label.
 1. **Fastfold Cloud dashboard (always)** — where the user can browse the run, view plots inline, and download artifacts:
 
    ```
-   Dashboard: https://cloud.fastfold.ai/openmm/results/<workflow_id>
+   Dashboard: https://fastfold.ai/openmm/results/<workflow_id>
    ```
 
    If the workflow is public (`isPublic: true`), also share:
 
    ```
-   Public Share: https://cloud.fastfold.ai/openmm/results/<workflow_id>?shared=true
+   Public Share: https://fastfold.ai/openmm/results/<workflow_id>?shared=true
    ```
 
 2. **Py2DMol trajectory viewer (always)** — include the short context sentence, then:
@@ -348,7 +348,7 @@ For any additional artifact, use its filename as the label.
    > Trajectory is available for this run to visualize simulation, generate animations, and use playback controls in Py2DMol.
 
    ```
-   Py2DMol Viewer: https://cloud.fastfold.ai/py2dmol/new?from=openmm_workflow&workflow_id=<workflow_id>
+   Py2DMol Viewer: https://fastfold.ai/py2dmol/new?from=openmm_workflow&workflow_id=<workflow_id>
    ```
 
 3. **Individual plot/data URLs** — each `artifacts[].url` that ends in `.png` / `.svg` / `.csv` / `.json` as `Filename: https://…`.
@@ -376,13 +376,13 @@ Workflows default to **private**. Two ways to make a run public:
 Dashboard URL (always share this with the user):
 
 ```
-https://cloud.fastfold.ai/openmm/results/<workflow_id>
+https://fastfold.ai/openmm/results/<workflow_id>
 ```
 
 When the workflow is public (`isPublic: true`), also share the no-login variant:
 
 ```
-https://cloud.fastfold.ai/openmm/results/<workflow_id>?shared=true
+https://fastfold.ai/openmm/results/<workflow_id>?shared=true
 ```
 
 ## Errors and support

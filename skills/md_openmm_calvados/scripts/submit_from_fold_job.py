@@ -154,7 +154,7 @@ def main() -> None:
         sys.exit("Error: workflow submit response missing workflow_id.")
 
     share_url = (
-        f"https://cloud.fastfold.ai/openmm/results/{workflow_id}?shared=true"
+        f"https://fastfold.ai/openmm/results/{workflow_id}?shared=true"
         if args.public
         else ""
     )

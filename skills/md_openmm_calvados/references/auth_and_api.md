@@ -10,7 +10,7 @@
 All workflow and library endpoints require an API key.
 
 - Header: `X-API-Key: <YOUR_API_KEY>` (also accepted: `Authorization: Bearer <YOUR_API_KEY>`)
-- Key creation: https://cloud.fastfold.ai/api-keys
+- Key creation: https://fastfold.ai/api-keys
 
 **Sandwalk agent (preferred):** use env var `FASTFOLD_API_KEY` (from Integrations).
 Also use `SANDWALK_SESSION_WORKSPACE` / `SANDWALK_SKILLS_DIR` when set. Do not tell
@@ -103,7 +103,7 @@ python scripts/extract_frame.py <workflow_id> --time-ns 5.0 [--selection "protei
 When public, link users to:
 
 ```
-https://cloud.fastfold.ai/openmm/results/<workflow_id>?shared=true
+https://fastfold.ai/openmm/results/<workflow_id>?shared=true
 ```
 
 For private workflows this URL returns `403` and redirects the visitor to

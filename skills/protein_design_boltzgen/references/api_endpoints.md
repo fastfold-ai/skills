@@ -3,7 +3,7 @@
 ## Base URLs
 
 - API default: `https://api.fastfold.ai`
-- UI default for shared composer/results links: `https://cloud.fastfold.ai`
+- UI default for shared composer/results links: `https://fastfold.ai`
 
 ## Authentication
 
@@ -48,7 +48,7 @@ To download them programmatically:
 
 Notes:
 - `GET /v1/library/file/...` accepts the same `X-API-Key` auth as the rest of this flow.
-  The browser-only `cloud.fastfold.ai/api/structure` route is **not** required and will reject API keys.
+  The browser-only `fastfold.ai/api/structure` route is **not** required and will reject API keys.
 - The bundled `workflow_api.py download` command performs all three steps for every artifact.
 
 ## Useful Read Endpoints
@@ -68,4 +68,4 @@ Notes:
 
 After non-empty graph upsert, share:
 
-- `https://cloud.fastfold.ai/workflow/composer/{workflow_id}`
+- `https://fastfold.ai/workflow/composer/{workflow_id}`

@@ -5,7 +5,7 @@ Toggle the public/private visibility of an MD workflow.
 Calls PATCH /v1/workflows/<workflow_id>/public with { "isPublic": <bool> }.
 
 When public is enabled, prints the shareable URL:
-    https://cloud.fastfold.ai/openmm/results/<workflow_id>?shared=true
+    https://fastfold.ai/openmm/results/<workflow_id>?shared=true
 
 Environment: FASTFOLD_API_KEY (see load_env.py for resolution order).
 """
@@ -20,7 +20,7 @@ from _api import http_json
 from load_env import resolve_fastfold_api_key
 from security_utils import validate_base_url, validate_workflow_id
 
-SHARE_URL_TEMPLATE = "https://cloud.fastfold.ai/openmm/results/{workflow_id}?shared=true"
+SHARE_URL_TEMPLATE = "https://fastfold.ai/openmm/results/{workflow_id}?shared=true"
 
 
 def main() -> None:

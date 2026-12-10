@@ -205,10 +205,10 @@ def upload_library_file_and_get_ref(
 
 TERMINAL_WORKFLOW_STATES = {"COMPLETED", "FAILED", "STOPPED"}
 
-DASHBOARD_RESULTS_URL_TEMPLATE = "https://cloud.fastfold.ai/openmmdl/results/{workflow_id}"
-PUBLIC_SHARE_URL_TEMPLATE = "https://cloud.fastfold.ai/openmmdl/results/{workflow_id}?shared=true"
-DEEP_ANALYSIS_URL_TEMPLATE = "https://cloud.fastfold.ai/openmmdl/results/md-analysis/{workflow_id}"
-PY2DMOL_URL_TEMPLATE = "https://cloud.fastfold.ai/py2dmol/new?from=openmm_workflow&workflow_id={workflow_id}"
+DASHBOARD_RESULTS_URL_TEMPLATE = "https://fastfold.ai/openmmdl/results/{workflow_id}"
+PUBLIC_SHARE_URL_TEMPLATE = "https://fastfold.ai/openmmdl/results/{workflow_id}?shared=true"
+DEEP_ANALYSIS_URL_TEMPLATE = "https://fastfold.ai/openmmdl/results/md-analysis/{workflow_id}"
+PY2DMOL_URL_TEMPLATE = "https://fastfold.ai/py2dmol/new?from=openmm_workflow&workflow_id={workflow_id}"
 PY2DMOL_INVITATION = (
     "Trajectory is available for this run to visualize simulation, "
     "generate animations, and use playback controls in Py2DMol."

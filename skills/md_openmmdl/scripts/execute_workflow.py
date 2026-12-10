@@ -44,7 +44,7 @@ def main() -> None:
     )
 
     resolved_id = str(payload.get("workflow_id") or workflow_id).strip()
-    dashboard_url = f"https://cloud.fastfold.ai/openmmdl/results/{resolved_id}"
+    dashboard_url = f"https://fastfold.ai/openmmdl/results/{resolved_id}"
 
     if args.json:
         out = dict(payload)

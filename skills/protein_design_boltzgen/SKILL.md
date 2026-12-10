@@ -27,7 +27,7 @@ It is based on:
 Keep script defaults aligned with other skills:
 
 - API default: `https://api.fastfold.ai`
-- UI default for user-facing links: `https://cloud.fastfold.ai`
+- UI default for user-facing links: `https://fastfold.ai`
 
 ## Authentication
 
@@ -42,7 +42,7 @@ Prefer `printenv FASTFOLD_API_KEY` or run the script.
 **Env vars:** `FASTFOLD_API_KEY`, `SANDWALK_SESSION_WORKSPACE` (workspace root),
 `SANDWALK_SKILLS_DIR` (skills root when set).
 
-**Alternatives:** workspace `.env` (`references/.env.example`), shell export, or create a key at https://cloud.fastfold.ai/api-keys.
+**Alternatives:** workspace `.env` (`references/.env.example`), shell export, or create a key at https://fastfold.ai/api-keys.
 
 **If a script reports the key is missing:** point the user at Sandwalk Integrations (or `.env` / export), then retry. Do not hunt the filesystem for secrets.
 
@@ -77,7 +77,7 @@ Primary scripts:
 
 If `python scripts/workflow_api.py` or `python scripts/fetch_cif.py` returns an error:
 1. Report the exact command + concise error.
-2. If `FASTFOLD_API_KEY` is unset, point the user at Sandwalk Integrations (or `.env` / export; create a key at https://cloud.fastfold.ai/api-keys).
+2. If `FASTFOLD_API_KEY` is unset, point the user at Sandwalk Integrations (or `.env` / export; create a key at https://fastfold.ai/api-keys).
 3. **Stop**. Do not attempt fallback discovery (`find`, `locate`, `ls` package trees, `python -c`).
 
 ### Background execution protocol (required)
@@ -162,7 +162,7 @@ The agent should run these scripts for the user rather than only listing command
 
 Results return output files as **library item references** (`libraryItemId` + `fileName`),
 not direct URLs. Always download with the bundled script — never claim files are browser-only,
-and never use the browser route `cloud.fastfold.ai/api/structure` (it rejects API keys). The
+and never use the browser route `fastfold.ai/api/structure` (it rejects API keys). The
 correct, API-key path is `GET /v1/library/file/{item_id}/{file_name}` (note the `library/file/...`
 order); the script resolves the signed `artifacts.fastfold.ai` URL and saves the bytes.
 
@@ -237,7 +237,7 @@ If no bundled preset matches the user's request, create a design-spec YAML from 
 2. **Create/upload files first** (`/v1/library/create` + `/v1/library/{id}/upload-files`).
 3. **Upsert full graph** via `POST /v1/workflows/{id}/workflow.yml` (single transaction).
 4. **Run draft review** (`draft-review`) and share:
-   - `https://cloud.fastfold.ai/workflow/composer/<workflow_id>`
+   - `https://fastfold.ai/workflow/composer/<workflow_id>`
    - uploaded input files
    - pipeline node parameters
    - workflow/design-spec YAML previews so users can verify binding-site values
@@ -303,12 +303,12 @@ When presenting results to users, include:
   - `Loop %`
   - `Molstar Link`
 - individual Mol* links per candidate in this format:
-  - `https://cloud.fastfold.ai/mol/<libraryItemId>?from=library`
+  - `https://fastfold.ai/mol/<libraryItemId>?from=library`
 
 Use consistent labels with **bare URLs / absolute paths** (sandwalk TUI cannot open markdown-hidden links):
 
 - `Composer Draft: https://…`
-- `Candidate #<rank> Mol*: https://cloud.fastfold.ai/mol/<libraryItemId>?from=library`
+- `Candidate #<rank> Mol*: https://fastfold.ai/mol/<libraryItemId>?from=library`
 - `Candidate #<rank> CIF: <absolute local path from local_paths>` (from `download`/`wait`; do not link `/api/structure`)
 - `Results Overview PDF: <absolute local path or https://…>`
 - `All Designs Metrics CSV: <absolute local path>`

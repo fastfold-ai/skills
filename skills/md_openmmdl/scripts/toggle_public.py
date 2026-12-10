@@ -15,7 +15,7 @@ from _api import http_json
 from load_env import resolve_fastfold_api_key
 from security_utils import validate_base_url, validate_workflow_id
 
-SHARE_URL_TEMPLATE = "https://cloud.fastfold.ai/openmmdl/results/{workflow_id}?shared=true"
+SHARE_URL_TEMPLATE = "https://fastfold.ai/openmmdl/results/{workflow_id}?shared=true"
 
 
 def main() -> None:

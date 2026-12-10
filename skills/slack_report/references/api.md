@@ -39,6 +39,6 @@
   "ok": false,
   "message": "No Slack channel configured for agent_cli_report.",
   "needs_slack_setup": true,
-  "setup_instructions": "Slack is not configured for Agent CLI reports. Open https://cloud.fastfold.ai/integrations/slack, connect your workspace, then set a channel for the agent_cli_report mode."
+  "setup_instructions": "Slack is not configured for Agent CLI reports. Open https://fastfold.ai/integrations/slack, connect your workspace, then set a channel for the agent_cli_report mode."
 }
 ```

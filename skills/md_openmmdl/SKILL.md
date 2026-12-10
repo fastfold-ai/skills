@@ -30,7 +30,7 @@ Prefer `printenv FASTFOLD_API_KEY` or run the script.
 **Env vars:** `FASTFOLD_API_KEY`, `SANDWALK_SESSION_WORKSPACE`, `SANDWALK_SKILLS_DIR`
 (when set).
 
-**Alternatives:** workspace `.env` (`references/.env.example`), shell export, or create a key at https://cloud.fastfold.ai/api-keys.
+**Alternatives:** workspace `.env` (`references/.env.example`), shell export, or create a key at https://fastfold.ai/api-keys.
 
 **If a script reports the key is missing:** point the user at Sandwalk Integrations (or `.env` / export), then retry. Do not hunt the filesystem for secrets.
 
@@ -109,13 +109,13 @@ For user-facing clarity on "what will actually run":
 After completion, always provide:
 
 - Dashboard:
-  - `https://cloud.fastfold.ai/openmmdl/results/<workflow_id>`
+  - `https://fastfold.ai/openmmdl/results/<workflow_id>`
 - Public share (only if public):
-  - `https://cloud.fastfold.ai/openmmdl/results/<workflow_id>?shared=true`
+  - `https://fastfold.ai/openmmdl/results/<workflow_id>?shared=true`
 - Deep analysis page:
-  - `https://cloud.fastfold.ai/openmmdl/results/md-analysis/<workflow_id>`
+  - `https://fastfold.ai/openmmdl/results/md-analysis/<workflow_id>`
 - Optional Py2DMol viewer:
-  - `https://cloud.fastfold.ai/py2dmol/new?from=openmm_workflow&workflow_id=<workflow_id>`
+  - `https://fastfold.ai/py2dmol/new?from=openmm_workflow&workflow_id=<workflow_id>`
 
 Prefer `Label: https://…` (bare URL visible) — sandwalk cannot open markdown-hidden links.
 Use this standard label template whenever available:

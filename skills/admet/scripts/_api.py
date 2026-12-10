@@ -15,7 +15,7 @@ from security_utils import validate_artifact_url, validate_results_payload
 
 WORKFLOW_NAME = "admet_v1"
 TERMINAL_WORKFLOW_STATES = {"COMPLETED", "FAILED", "STOPPED"}
-RESULTS_URL_TEMPLATE = "https://cloud.fastfold.ai/admet/results/{workflow_id}"
+RESULTS_URL_TEMPLATE = "https://fastfold.ai/admet/results/{workflow_id}"
 
 MISSING_KEY_MESSAGE = (
     "Error: FASTFOLD_API_KEY is not configured. "

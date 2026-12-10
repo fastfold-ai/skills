@@ -23,7 +23,7 @@ TERMINAL_TASK_STATUSES = {"COMPLETED", "FAILED", "STOPPED", "CANCELLED"}
 
 def resolve_urls(base_url: str | None, ui_base_url: str | None) -> tuple[str, str]:
     default_api = "https://api.fastfold.ai"
-    default_ui = "https://cloud.fastfold.ai"
+    default_ui = "https://fastfold.ai"
     api = (base_url or default_api).strip().rstrip("/")
     ui = (ui_base_url or default_ui).strip().rstrip("/")
     _validate_base_url(api)

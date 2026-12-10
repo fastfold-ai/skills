@@ -4,7 +4,7 @@ Open skills where computational scientists and AI agents work together, with wel
 
 [![skills.sh](https://skills.sh/b/fastfold-ai/skills)](https://www.skills.sh/fastfold-ai/skills)
 
-> Run them anywhere. Locally with [sandwalk](https://github.com/fastfold-ai/sandwalk) on your own compute, or in the [Fastfold Cloud Agent](https://cloud.fastfold.ai/agents/skills), where they run in [Modal](https://modal.com/) sandboxes with a persistent filesystem workspace.
+> Run them anywhere. Locally with [sandwalk](https://github.com/fastfold-ai/sandwalk) on your own compute, or in the [Fastfold Cloud Agent](https://fastfold.ai/agents/skills), where they run in [Modal](https://modal.com/) sandboxes with a persistent filesystem workspace.
 
 Built on the open [Agent Skills](https://www.skills.sh/) ecosystem from Vercel, so they work in any compatible agent: Claude Code, Cursor, Codex, GitHub Copilot, Gemini, sandwalk, and [many more](https://www.skills.sh/).
 
@@ -49,8 +49,8 @@ These skills run against two compute providers. Set the key for whichever skills
 
 | Provider | API key | Used by | Get a key |
 |---|---|---|---|
-| Fastfold Cloud (Jobs & Workflows API) | `FASTFOLD_API_KEY` | `fold`, `protein_design_boltzgen`, `md_openmm_calvados`, `md_openmmdl`, `bioemu2`, `admet`, `codonfm`, `cellgemma`, `slack_report` | [cloud.fastfold.ai/api-keys](https://cloud.fastfold.ai/api-keys) |
-| Boltz API | `BOLTZ_API_KEY` | `boltz` | [Boltz Console](https://api.boltz.bio/console), or enable the [Fastfold Boltz provider](https://cloud.fastfold.ai/integrations/providers?provider=boltz) |
+| Fastfold Cloud (Jobs & Workflows API) | `FASTFOLD_API_KEY` | `fold`, `protein_design_boltzgen`, `md_openmm_calvados`, `md_openmmdl`, `bioemu2`, `admet`, `codonfm`, `cellgemma`, `slack_report` | [fastfold.ai/api-keys](https://fastfold.ai/api-keys) |
+| Boltz API | `BOLTZ_API_KEY` | `boltz` | [Boltz Console](https://api.boltz.bio/console), or enable the [Fastfold Boltz provider](https://fastfold.ai/integrations/providers?provider=boltz) |
 
 ## Available Skills
 
@@ -112,7 +112,7 @@ Reference examples:
 - [skills/boltz/references/target_exploration.md](https://github.com/fastfold-ai/skills/blob/main/skills/boltz/references/target_exploration.md) — pre-design scouting pass
 
 **Requires:** `BOLTZ_API_KEY` in the sandbox/runtime environment (device-code login via `boltz-api auth login --device-code` also works on interactive machines).
-If missing, configure provider access at [Fastfold Boltz Provider](https://cloud.fastfold.ai/integrations/providers?provider=boltz), create/get a key at [Boltz Console](https://api.boltz.bio/console), and restart the sandbox.
+If missing, configure provider access at [Fastfold Boltz Provider](https://fastfold.ai/integrations/providers?provider=boltz), create/get a key at [Boltz Console](https://api.boltz.bio/console), and restart the sandbox.
 
 ### fold
 
@@ -133,7 +133,7 @@ Submits and manages FastFold protein folding jobs via the Jobs API across Boltz-
 - `wait_for_completion.py` – poll until COMPLETED/FAILED/STOPPED
 - `fetch_results.py` – get job results summary (or `--json` for raw output)
 - `download_cif.py` – download CIF file(s) for completed jobs
-- `get_viewer_link.py` – print Mol* viewer URL: `https://cloud.fastfold.ai/mol/new?from=jobs&job_id=<id>`
+- `get_viewer_link.py` – print Mol* viewer URL: `https://fastfold.ai/mol/new?from=jobs&job_id=<id>`
 
 **Requires:** `FASTFOLD_API_KEY` from `.env` or environment. Agent will ask the user to set it locally before continuing if missing.
 
@@ -259,12 +259,12 @@ Skills read keys from a **`.env`** file in the project (current directory or any
 
 1. **Copy the template:** `cp skills/fold/references/.env.example .env`
 2. **Add your key:** `FASTFOLD_API_KEY=sk-your-actual-key-here`
-3. Get a key at [Fastfold API Keys](https://cloud.fastfold.ai/api-keys).
+3. Get a key at [Fastfold API Keys](https://fastfold.ai/api-keys).
 
 **Boltz API, `BOLTZ_API_KEY`** (skill: `boltz`)
 
 1. **Add to the same `.env`:** `BOLTZ_API_KEY=sk-your-boltz-key-here`
-2. Create or get a key at the [Boltz Console](https://api.boltz.bio/console), or enable the provider in [Fastfold Cloud](https://cloud.fastfold.ai/integrations/providers?provider=boltz).
+2. Create or get a key at the [Boltz Console](https://api.boltz.bio/console), or enable the provider in [Fastfold Cloud](https://fastfold.ai/integrations/providers?provider=boltz).
 3. In a hosted sandbox, set it as an environment variable and restart the session so it becomes visible.
 
 **Shell alternative:** `export FASTFOLD_API_KEY="sk-..."` or `export BOLTZ_API_KEY="sk-..."`. Environment variables take precedence over `.env`.

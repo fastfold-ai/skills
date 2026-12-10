@@ -219,11 +219,11 @@ def main() -> None:
     )
 
     share_url = (
-        f"https://cloud.fastfold.ai/openmmdl/results/{workflow_id}?shared=true"
+        f"https://fastfold.ai/openmmdl/results/{workflow_id}?shared=true"
         if bool(submitted_workflow_input.get("isPublic"))
         else ""
     )
-    dashboard_url = f"https://cloud.fastfold.ai/openmmdl/results/{workflow_id}"
+    dashboard_url = f"https://fastfold.ai/openmmdl/results/{workflow_id}"
 
     if args.json:
         print(

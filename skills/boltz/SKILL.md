@@ -29,7 +29,7 @@ the chat shell env for `shell.run`. Do **not** ask the user to paste the secret 
 
 **Alternatives:** local `.env` / `export BOLTZ_API_KEY=...`, or create a key in the
 Boltz console at https://api.boltz.bio/console (Fastfold Cloud provider page:
-https://cloud.fastfold.ai/integrations/providers?provider=boltz).
+https://fastfold.ai/integrations/providers?provider=boltz).
 
 **Interactive machines:** the CLI also supports device-code login —
 `boltz-api auth status` to check, `boltz-api auth login --device-code` to sign in.

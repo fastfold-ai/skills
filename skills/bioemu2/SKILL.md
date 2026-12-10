@@ -30,7 +30,7 @@ Do **not** ask users to paste secrets in chat. Do **not** create `.env` or ask f
 a bundled script fails with a clear "not configured" or auth error.
 
 **Alternatives:** workspace `.env` (`references/.env.example`), shell export, or a key from
-https://cloud.fastfold.ai/api-keys.
+https://fastfold.ai/api-keys.
 
 ## When to Use This Skill
 
@@ -99,8 +99,8 @@ All scripts accept `--base-url` (default `https://api.fastfold.ai`).
 
 After completion, always give:
 
-- Dashboard: `https://cloud.fastfold.ai/bioemu2/results/<workflow_id>`
-- Public share (only if the run is public): `https://cloud.fastfold.ai/bioemu2/results/<workflow_id>?shared=true`
+- Dashboard: `https://fastfold.ai/bioemu2/results/<workflow_id>`
+- Public share (only if the run is public): `https://fastfold.ai/bioemu2/results/<workflow_id>?shared=true`
 
 Write links as `Label: https://…` with the bare URL visible. Copy downloaded paths from
 `local_paths` / `DOWNLOADED_LOCAL_PATHS:` verbatim, one per line.

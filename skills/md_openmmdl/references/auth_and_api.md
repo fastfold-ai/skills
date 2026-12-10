@@ -10,7 +10,7 @@
 All workflow and library endpoints require an API key.
 
 - Header: `X-API-Key: <YOUR_API_KEY>` (also accepts `Authorization: Bearer <YOUR_API_KEY>`)
-- Key creation: https://cloud.fastfold.ai/api-keys
+- Key creation: https://fastfold.ai/api-keys
 
 **Sandwalk agent (preferred):** use env var `FASTFOLD_API_KEY` (from Integrations).
 Also use `SANDWALK_SESSION_WORKSPACE` / `SANDWALK_SKILLS_DIR` when set. Do not tell
@@ -59,9 +59,9 @@ Trust `result_raw_json` artifacts and metrics only after terminal completion.
 ## Dashboard URLs
 
 - Private/authed dashboard:  
-  `https://cloud.fastfold.ai/openmmdl/results/<workflow_id>`
+  `https://fastfold.ai/openmmdl/results/<workflow_id>`
 - Share URL (public only):  
-  `https://cloud.fastfold.ai/openmmdl/results/<workflow_id>?shared=true`
+  `https://fastfold.ai/openmmdl/results/<workflow_id>?shared=true`
 - Deep analysis view:  
-  `https://cloud.fastfold.ai/openmmdl/results/md-analysis/<workflow_id>`
+  `https://fastfold.ai/openmmdl/results/md-analysis/<workflow_id>`
 

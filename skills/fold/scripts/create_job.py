@@ -88,7 +88,11 @@ def _post_job(
     url = f"{base_url.rstrip('/')}/v1/jobs"
     if from_id:
         url = f"{url}?from={from_id}"
-    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "User-Agent": "fastfold-skills/fold",
+    }
     req = urllib.request.Request(
         url=url,
         data=json.dumps(body).encode("utf-8"),

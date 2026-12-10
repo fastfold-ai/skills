@@ -52,7 +52,7 @@ or ask for `export FASTFOLD_API_KEY=...` until a bundled script fails with a cle
 **Alternatives** (non-Sandwalk / offline):
 - Workspace `.env` with `FASTFOLD_API_KEY=...` (`references/.env.example`)
 - Shell: `export FASTFOLD_API_KEY=sk-...`
-- Create a key at [FastFold API Keys](https://cloud.fastfold.ai/api-keys)
+- Create a key at [FastFold API Keys](https://fastfold.ai/api-keys)
 
 **If a submit/mutate script reports the key is missing:**
 1. Ask the user to set **Integrations → Fastfold AI Cloud** (or `.env` / export), then retry.
@@ -185,14 +185,14 @@ Only use CIF/PDB, metrics, and viewer links when status is `COMPLETED`.
 ## Viewer Link
 
 ```
-https://cloud.fastfold.ai/job/<job_id>?shared=true
+https://fastfold.ai/job/<job_id>?shared=true
 ```
 
 Or: `python scripts/get_viewer_link.py <job_id>`
 
 ## Response Link Labels
 
-For **remote URLs**, print a short label plus the **full URL on the same line** (e.g. `Viewer: https://cloud.fastfold.ai/job/<id>?shared=true`). Prefer labels: Dashboard, Primary CIF/PDB, PAE/pLDDT/MSA plot, Fold Metrics JSON, Affinity Results JSON. Do not hide URLs behind markdown link titles.
+For **remote URLs**, print a short label plus the **full URL on the same line** (e.g. `Viewer: https://fastfold.ai/job/<id>?shared=true`). Prefer labels: Dashboard, Primary CIF/PDB, PAE/pLDDT/MSA plot, Fold Metrics JSON, Affinity Results JSON. Do not hide URLs behind markdown link titles.
 
 For **local downloads**, print the absolute path from `local_paths` (see above), not a shortened basename.
 

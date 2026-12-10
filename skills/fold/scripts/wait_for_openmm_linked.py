@@ -191,11 +191,11 @@ def summarize_workflow_payload(payload: dict) -> dict:
 
 
 def build_openmm_links(workflow_id: str, is_public: bool) -> dict:
-    dashboard_url = f"https://cloud.fastfold.ai/openmm/results/{workflow_id}"
+    dashboard_url = f"https://fastfold.ai/openmm/results/{workflow_id}"
     return {
         "dashboard_url": dashboard_url,
         "public_share_url": f"{dashboard_url}?shared=true" if is_public else "",
-        "py2dmol_url": f"https://cloud.fastfold.ai/py2dmol/new?from=openmm_workflow&workflow_id={workflow_id}",
+        "py2dmol_url": f"https://fastfold.ai/py2dmol/new?from=openmm_workflow&workflow_id={workflow_id}",
     }
 
 

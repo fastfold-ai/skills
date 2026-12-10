@@ -2,7 +2,7 @@
 
 ## Getting an API Key
 
-1. Go to the [FastFold dashboard – API Keys](https://cloud.fastfold.ai/api-keys).
+1. Go to the [FastFold dashboard – API Keys](https://fastfold.ai/api-keys).
 2. Create an API key (e.g. `sk-...`).
 3. Store it securely. Do not commit it to version control or expose it in client-side code.
 
@@ -60,7 +60,7 @@ Helper behavior:
 ## Quota Limits
 
 - All requests are subject to quota limits.
-- View usage and limits in the [Usage dashboard](https://cloud.fastfold.ai/usage).
+- View usage and limits in the [Usage dashboard](https://fastfold.ai/usage).
 - On 429 (Too Many Requests), back off and retry; contact hello@fastfold.ai for quota increases during beta.
 
 ## References
