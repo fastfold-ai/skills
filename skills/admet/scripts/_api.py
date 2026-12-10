@@ -33,7 +33,11 @@ def http_json(
     timeout: float = 120.0,
 ) -> dict:
     """Call the FastFold API and return the JSON object. Exits non-zero on any failure."""
-    headers: dict[str, str] = {"Accept": "application/json", "X-API-Key": api_key}
+    headers: dict[str, str] = {
+        "Accept": "application/json",
+        "X-API-Key": api_key,
+        "User-Agent": f"fastfold-skills/{WORKFLOW_NAME}",
+    }
     data: bytes | None = None
     if body is not None:
         headers["Content-Type"] = "application/json"
